@@ -3,8 +3,9 @@
    À remplir une fois le formulaire créé (voir README) :
    ========================================================= */
 const FORM = {
-  action: '',                       // https://docs.google.com/forms/d/e/…/formResponse
-  prenom: '', email: '', age: '', appli: '', source: ''   // entry.123456789
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSfUacbq2jWtw2jJj590PzwGda6MhL4DGo6-jQgJcaerfkAgOw/formResponse',
+  prenom: 'entry.1464515120', email: 'entry.23972797', age: 'entry.1613902415',
+  appli: 'entry.2137834856', source: 'entry.156577139'
 };
 
 (function () {
