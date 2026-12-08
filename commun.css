@@ -45,3 +45,7 @@ form{display:grid;gap:10px}
 .sent .form-part{display:none}
 .sent .done{display:block}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.del{display:none;margin-top:14px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);gap:10px}
+.del.open{display:grid}
+.del p{margin:0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.del.ok p{color:var(--text)}

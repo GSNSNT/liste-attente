@@ -6,13 +6,11 @@ const FORM = {
   action: '',                       // https://docs.google.com/forms/d/e/…/formResponse
   prenom: '', email: '', age: '', appli: '', source: ''   // entry.123456789
 };
-const CONTACT = '';                 // e-mail de contact pour supprimer ses données (obligatoire avant la mise en ligne)
 
 (function () {
   const $ = s => document.querySelector(s);
   const app = document.body.dataset.app;
   const source = new URLSearchParams(location.search).get('src') || 'direct';
-  if (CONTACT) document.querySelectorAll('[data-contact]').forEach(a => { a.href = 'mailto:' + CONTACT; a.textContent = CONTACT; });
 
   $('#f').addEventListener('submit', async e => {
     e.preventDefault();
@@ -36,6 +34,25 @@ const CONTACT = '';                 // e-mail de contact pour supprimer ses donn
     } catch (x) {
       err("L'envoi n'a pas marché. Réessaie dans un instant."); console.warn(x);
       btn.disabled = false; btn.textContent = 'Je m\'inscris';
+    }
+  });
+
+  // Demande de suppression : arrive dans le même Google Sheets, avec Appli = SUPPRESSION-B ou SUPPRESSION-F.
+  $('#delLink').addEventListener('click', e => { e.preventDefault(); $('#del').classList.add('open'); $('#delEmail').focus(); });
+  $('#del').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('#delEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('#delErr').textContent = "Cet e-mail n'a pas l'air bon."; return; }
+    $('#delErr').textContent = ''; $('#delGo').disabled = true;
+    try {
+      if (!FORM.action) throw new Error('formulaire pas encore relié');
+      const d = new FormData();
+      d.append(FORM.email, email); d.append(FORM.appli, 'SUPPRESSION-' + app); d.append(FORM.source, source);
+      await fetch(FORM.action, {method: 'POST', mode: 'no-cors', body: d});
+      $('#del').classList.add('ok');
+      $('#del').innerHTML = '<p>Demande reçue. Tes données seront effacées sous 30 jours.</p>';
+    } catch (x) {
+      $('#delErr').textContent = "L'envoi n'a pas marché. Réessaie dans un instant."; $('#delGo').disabled = false; console.warn(x);
     }
   });
 
