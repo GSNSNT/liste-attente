@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0C0F">
+<title>Scan physique · liste d'attente</title>
+<meta name="description" content="Une photo de ton physique. L'IA repère les muscles qui ne suivent pas et te donne le plan pour les rattraper. Inscris-toi pour la tester en premier.">
+<link rel="stylesheet" href="../commun.css">
+<style>:root{--acc:#D4FF3A;--acc-rgb:212,255,58}</style>
+</head>
+<body data-app="B">
+<main class="wrap">
+  <div class="top"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="2.6" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 8v8M8 12h8"/></svg></span>Scan physique<span class="soon">Bientôt</span></div>
+
+  <div class="form-part">
+    <div class="hero"><div class="vis" id="vis" style="aspect-ratio:200/360"></div>
+      <div class="chip" style="right:10px;top:50px"><b style="background:var(--warn)"></b>Épaules <small>en retard</small></div>
+      <div class="chip" style="left:10px;top:90px"><b style="background:var(--acc)"></b>Pectoraux <small>point fort</small></div>
+      <div class="chip" style="right:10px;bottom:44px"><b style="background:var(--warn)"></b>Mollets <small>en retard</small></div></div>
+    <h1>Quels muscles sont en retard&nbsp;?</h1>
+    <p class="lead">Une photo de ton physique. L'IA repère les muscles qui ne suivent pas et te donne le plan pour les rattraper. <strong>Inscris-toi pour la tester en premier.</strong></p>
+    <form id="f" novalidate>
+      <div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" maxlength="40"></div>
+      <div class="row">
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></div>
+        <div class="field"><label for="age">Âge</label><input id="age" type="number" inputmode="numeric" min="10" max="99"></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="ok"><span>Préviens-moi par e-mail quand l'appli sort. Je peux me désinscrire quand je veux.</span></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="go">Je m'inscris</button>
+    </form>
+    <div class="trust">
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gratuit, sans engagement</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aucune photo demandée ici</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Un seul e-mail : le jour du lancement</div>
+    </div>
+    <p class="legal">Tes prénom, e-mail et âge servent uniquement à te prévenir du lancement de l'appli. Ils sont gardés jusqu'au lancement, au plus 12 mois, et ne sont ni vendus ni partagés. Tu as moins de 15 ans : un parent doit t'inscrire. Pour les supprimer : <a data-contact href="#">écris-nous</a>.</p>
+  </div>
+  <div class="done">
+    <div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h1>C'est noté, <span id="who"></span>.</h1>
+    <p>Tu feras partie des premiers à la tester. En attendant, montre-la à ton pote de salle.</p>
+    <button class="share" id="share">Envoyer le lien à un pote</button>
+  </div>
+</main>
+<script src="../commun.js"></script>
+<script>
+const FRONT=[{k:'traps',c:1,p:[[88,50],[100,56],[112,50],[122,62],[100,65],[78,62]]},{k:'delts',p:[[60,66],[76,60],[84,64],[80,90],[66,94],[56,82]]},{k:'pecs',p:[[84,66],[99,69],[99,98],[88,102],[78,94],[82,76]]},{k:'biceps',p:[[58,96],[74,94],[74,124],[64,132],[56,116]]},{k:'forearms',p:[[55,134],[70,130],[68,168],[58,172],[52,152]]},{k:null,p:[[54,175],[66,174],[67,188],[60,193],[53,186]]},{k:'obliques',p:[[79,104],[87,106],[87,160],[80,158],[76,128]]},{k:'abs',p:[[89,104],[99,104],[99,120],[89,120]]},{k:'abs',p:[[89,122],[99,122],[99,138],[89,138]]},{k:'abs',p:[[89,140],[99,140],[99,158],[89,160]]},{k:null,c:1,p:[[81,162],[119,162],[116,180],[100,187],[84,180]]},{k:'quads',p:[[76,180],[97,189],[96,250],[86,258],[74,232],[72,200]]},{k:null,p:[[77,258],[92,256],[93,266],[78,266]]},{k:'calves',p:[[76,269],[92,269],[92,318],[85,334],[77,312]]},{k:null,p:[[78,337],[92,337],[95,348],[75,348]]}];
+const col={delts:'var(--warn)',calves:'var(--warn)',pecs:'var(--acc)'};
+const pts=p=>p.map(a=>a.join(',')).join(' ');
+let s='<svg viewBox="0 0 200 360" style="height:100%;display:block"><circle cx="100" cy="29" r="17" fill="#1C1F25"/><path d="M92 44h16l3 9H89z" fill="#1C1F25"/>';
+for(const q of FRONT)for(const p of q.c?[q.p]:[q.p,q.p.map(([x,y])=>[200-x,y])])s+=`<polygon points="${pts(p)}" fill="${q.k?(col[q.k]||'#2E343E'):'#1C1F25'}" stroke="#121418" stroke-width="1.5" stroke-linejoin="round"/>`;
+document.getElementById('vis').innerHTML=s+'</svg>';
+</script>
+</body>
+</html>

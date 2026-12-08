@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0C0F">
+<title>Reps restantes · liste d'attente</title>
+<meta name="description" content="Filme ta série. L'IA compte tes reps, mesure ta vitesse et te dit combien tu pouvais encore en faire. Inscris-toi pour la tester en premier.">
+<link rel="stylesheet" href="../commun.css">
+<style>:root{--acc:#3DDCFF;--acc-rgb:61,220,255}</style>
+</head>
+<body data-app="F">
+<main class="wrap">
+  <div class="top"><span class="logo">R</span>Reps restantes<span class="soon">Bientôt</span></div>
+
+  <div class="form-part">
+    <div class="hero"><div class="vis" id="vis" style="aspect-ratio:220/340"></div>
+      <div class="chip" style="left:10px;top:12px;flex-direction:column;align-items:flex-start;gap:0"><span id="cnt" style="font-size:22px;font-weight:750;color:var(--acc);font-variant-numeric:tabular-nums">0</span><small id="cntl">rep</small></div>
+      <div class="chip" style="right:10px;bottom:12px">Il t'en restait <span style="color:var(--acc)">2</span></div></div>
+    <h1>Combien il t'en restait&nbsp;?</h1>
+    <p class="lead">Filme ta série. L'IA compte tes reps, mesure ta vitesse et te dit combien tu pouvais encore en faire. <strong>Inscris-toi pour la tester en premier.</strong></p>
+    <form id="f" novalidate>
+      <div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" maxlength="40"></div>
+      <div class="row">
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></div>
+        <div class="field"><label for="age">Âge</label><input id="age" type="number" inputmode="numeric" min="10" max="99"></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="ok"><span>Préviens-moi par e-mail quand l'appli sort. Je peux me désinscrire quand je veux.</span></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="go">Je m'inscris</button>
+    </form>
+    <div class="trust">
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gratuit, sans engagement</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aucune vidéo demandée ici</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Un seul e-mail : le jour du lancement</div>
+    </div>
+    <p class="legal">Tes prénom, e-mail et âge servent uniquement à te prévenir du lancement de l'appli. Ils sont gardés jusqu'au lancement, au plus 12 mois, et ne sont ni vendus ni partagés. Tu as moins de 15 ans : un parent doit t'inscrire. Pour les supprimer : <a data-contact href="#">écris-nous</a>.</p>
+  </div>
+  <div class="done">
+    <div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h1>C'est noté, <span id="who"></span>.</h1>
+    <p>Tu feras partie des premiers à la tester. En attendant, montre-la à ton pote de salle.</p>
+    <button class="share" id="share">Envoyer le lien à un pote</button>
+  </div>
+</main>
+<script src="../commun.js"></script>
+<script>
+const L=(a,b,t)=>a+(b-a)*t;
+const TOP={ank:[112,300],toe:[136,302],kne:[116,240],hip:[108,182],sho:[110,110],hea:[112,82],elb:[96,128],han:[104,106]};
+const BOT={ank:[112,300],toe:[136,302],kne:[150,252],hip:[80,236],sho:[118,166],hea:[130,140],elb:[102,186],han:[112,162]};
+const vis=document.getElementById('vis');
+vis.innerHTML='<svg viewBox="0 0 220 340" style="height:100%;display:block;overflow:visible"><line x1="40" y1="306" x2="190" y2="306" stroke="rgba(255,255,255,.08)" stroke-width="2"/><circle id="pl" r="23" fill="#15181d" stroke="#3a3f48" stroke-width="3"/><path id="bd" stroke="#2a2f37" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle id="hd" r="14" fill="#2a2f37"/><path id="bn" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 4px rgba(var(--acc-rgb),.8))"/></svg>';
+const D=[1.7,1.7,1.76,1.86,2,2.2,2.46,2.76],T=D.reduce((a,b)=>a+b,0),t0=performance.now();
+function ph(t){let a=0;for(let i=0;i<D.length;i++){const d=D[i];if(t<a+d){const u=t-a;if(u<.9)return[i,u/.9];if(u<1.02)return[i,1];return[i,1-(u-1.02)/(d-1.02)]}a+=d}return[D.length,0]}
+(function f(){const t=((performance.now()-t0)/1000)%(T+1.5),[r,x]=ph(t),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,j={};
+for(const k in TOP)j[k]=[L(TOP[k][0],BOT[k][0],e),L(TOP[k][1],BOT[k][1],e)];
+const P=p=>p[0].toFixed(1)+' '+p[1].toFixed(1),d=`M${P(j.toe)} L${P(j.ank)} L${P(j.kne)} L${P(j.hip)} L${P(j.sho)} M${P(j.sho)} L${P(j.elb)} L${P(j.han)}`;
+bd.setAttribute('d',d);bn.setAttribute('d',d+` M${P(j.sho)} L${P(j.hea)}`);hd.setAttribute('cx',j.hea[0]);hd.setAttribute('cy',j.hea[1]);
+pl.setAttribute('cx',j.sho[0]-2);pl.setAttribute('cy',j.sho[1]-6);
+const n=Math.min(r,D.length);cnt.textContent=n;cntl.textContent=n>1?'reps':'rep';
+requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
