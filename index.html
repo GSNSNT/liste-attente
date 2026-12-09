@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0C0F">
+<title>Deux applis muscu · liste d'attente</title>
+<meta name="description" content="Deux applis muscu en préparation. Choisis celle que tu veux tester en premier.">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--acc:#F3F4F6;--acc-rgb:243,244,246}
+body{background:radial-gradient(520px 360px at 15% -8%,rgba(212,255,58,.12),transparent 65%),radial-gradient(520px 360px at 90% -8%,rgba(61,220,255,.12),transparent 65%),var(--bg)}
+.pick{display:grid;gap:12px;margin-top:6px}
+.app{--a:#D4FF3A;--a-rgb:212,255,58;display:flex;gap:16px;align-items:center;padding:18px;border-radius:24px;text-decoration:none;color:var(--text);
+  background:linear-gradient(180deg,#15181d,#101216);border:1px solid var(--line);transition:transform .15s,border-color .2s}
+.app.f{--a:#3DDCFF;--a-rgb:61,220,255}
+.app:active{transform:scale(.98)}
+.app:hover{border-color:rgba(var(--a-rgb),.5)}
+.app .ic{flex:none;width:54px;height:54px;border-radius:17px;background:var(--a);display:grid;place-items:center;color:#0B0C0F;font-weight:800;font-size:22px;
+  box-shadow:0 10px 30px rgba(var(--a-rgb),.25)}
+.app .tx{flex:1;min-width:0}
+.app b{display:block;color:var(--text);font-size:18px;letter-spacing:-.02em;font-weight:700;margin-bottom:4px}
+.app span{display:block;font-size:14px;line-height:1.4;color:var(--muted)}
+.app .go{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--a-rgb),.12)}
+.both{margin-top:18px;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">Deux applis muscu<span class="soon">Bientôt</span></div>
+  <h1>Laquelle tu veux tester&nbsp;?</h1>
+  <p class="lead">Je prépare deux applis. Choisis celle qui t'intéresse&nbsp;: tu seras prévenu en premier quand elle sort.</p>
+
+  <div class="pick">
+    <a class="app" id="b" href="b/">
+      <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B0C0F" stroke-width="2.4" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 8v8M8 12h8"/></svg></span>
+      <span class="tx"><b>Scan physique</b><span>Une photo de ton physique&nbsp;: quels muscles sont en retard, et le plan pour les rattraper.</span></span>
+      <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="app f" id="f" href="f/">
+      <span class="ic">R</span>
+      <span class="tx"><b>Reps restantes</b><span>Filme ta série&nbsp;: l'IA compte tes reps et te dit combien il t'en restait.</span></span>
+      <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+  </div>
+  <p class="both">Les deux t'intéressent&nbsp;? Inscris-toi sur chacune.</p>
+</main>
+<script>
+// Garde la source (?src=ig…) sur le lien choisi : l'inscription arrive avec la bonne appli et la bonne source.
+const q=location.search;
+if(q)for(const id of['b','f'])document.getElementById(id).href=id+'/'+q;
+</script>
+</body>
+</html>
